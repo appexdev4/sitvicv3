@@ -52,6 +52,7 @@ const Footer = () => {
     const cleanNumber = phoneNumber.replace(/\D/g, '');
     const formattedNumber = cleanNumber.startsWith('0') ? cleanNumber.substring(1) : cleanNumber;
     const whatsappUrl = `https://wa.me/${formattedNumber}?text=${encodeURIComponent("Bonjour, je souhaite m'inscrire comme militant.")}`;
+    window.open(whatsappUrl, '_blank');
     
     console.log('Phone number:', formattedNumber);
     alert('Merci ! Vous allez être redirigé vers WhatsApp.');

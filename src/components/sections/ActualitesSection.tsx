@@ -1,10 +1,8 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import FadeIn from '../FadeIn';
 import TruthCards from '../TruthCards';
 
 const ActualitesSection = () => {
-  const [isLive, setIsLive] = useState(false);
 
   const socialCards = [
     {
@@ -54,7 +52,7 @@ const ActualitesSection = () => {
           </div>
         </FadeIn>
         
-        {isLive && (
+        {false && (
           <FadeIn>
             <div className="live-indicator" id="liveIndicator">
               <span className="badge badge-live pulse">🔴 LIVE</span>

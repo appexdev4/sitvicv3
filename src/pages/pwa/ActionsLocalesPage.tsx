@@ -77,10 +77,12 @@ const ActionsLocalesPage = () => {
     setLoading(true);
     try {
       const position = await getGeolocation();
-      setUserLocation({
-        lat: position.coords.latitude,
-        lng: position.coords.longitude
-      });
+      if (position) {
+        setUserLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        });
+      }
       
       // Trouver la ville la plus proche (simulation)
       // En production, utiliser une API de géocodage inverse
@@ -93,7 +95,7 @@ const ActionsLocalesPage = () => {
     }
   };
 
-  const handleJoinAction = (actionId: string) => {
+  const handleJoinAction = () => {
     completeAction();
     alert('Merci ! Vous êtes inscrit à cette action. Vous recevrez un rappel.');
   };
@@ -240,7 +242,7 @@ const ActionsLocalesPage = () => {
                 )}
 
                 <button
-                  onClick={() => handleJoinAction(action.id)}
+                  onClick={handleJoinAction}
                   className="btn btn-primary"
                 >
                   Rejoindre cette action

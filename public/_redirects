@@ -1,0 +1,12 @@
+# Netlify redirects pour SPA React Router
+# Toutes les routes doivent rediriger vers index.html pour que React Router fonctionne
+
+# Redirection spécifique pour /pwa vers /pwa/dashboard
+/pwa    /pwa/dashboard    301
+
+# Redirection pour toutes les routes PWA vers index.html (React Router gère le reste)
+/pwa/*    /index.html   200
+
+# Redirection pour toutes les autres routes vers index.html
+/*    /index.html   200
+

@@ -1,7 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { UserStatus, UserRole, Badge, Notification, UserProfile, LocalAction } from '../types/pwa';
 import { 
-  registerServiceWorker, 
   requestNotificationPermission,
   isAppInstalled,
   isOnline,
@@ -83,12 +82,14 @@ export function PWAProvider({ children }: { children: ReactNode }) {
     // Vérifier la connexion
     setIsOnlineState(isOnline());
     
-    // Enregistrer le Service Worker
-    registerServiceWorker().then((registration) => {
-      if (registration) {
+    // Le Service Worker est automatiquement enregistré par vite-plugin-pwa
+    // Vérifier simplement s'il est disponible
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then(() => {
         setServiceWorkerRegistered(true);
-      }
-    });
+        console.log('[PWA] Service Worker prêt');
+      });
+    }
     
     // Demander la permission pour les notifications
     requestNotificationPermission();

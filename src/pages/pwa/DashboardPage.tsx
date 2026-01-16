@@ -1,16 +1,8 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePWA } from '../../contexts/PWAContext';
 
 const DashboardPage = () => {
-  const { userStatus, notifications, localActions } = usePWA();
-  const [unreadNotifications, setUnreadNotifications] = useState(0);
-
-  useEffect(() => {
-    if (notifications) {
-      setUnreadNotifications(notifications.filter(n => !n.read).length);
-    }
-  }, [notifications]);
+  const { userStatus, localActions } = usePWA();
 
   const nextAction = localActions && localActions.length > 0 
     ? localActions[0] 

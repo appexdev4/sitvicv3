@@ -1,0 +1,49 @@
+# Configuration Netlify pour PWA et SPA
+
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+# Redirections pour React Router (SPA)
+# IMPORTANT: L'ordre est crucial - les routes les plus spécifiques en premier
+
+# Redirection spécifique pour /pwa vers /pwa/dashboard
+[[redirects]]
+  from = "/pwa"
+  to = "/pwa/dashboard"
+  status = 301
+  force = true
+
+# Redirection pour toutes les routes PWA vers index.html (React Router gère le reste)
+[[redirects]]
+  from = "/pwa/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Redirection pour toutes les autres routes vers index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Headers pour PWA
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Content-Type = "application/javascript"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/registerSW.js"
+  [headers.values]
+    Content-Type = "application/javascript"
+    Cache-Control = "public, max-age=0, must-revalidate"
+

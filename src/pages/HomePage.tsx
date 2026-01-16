@@ -5,6 +5,7 @@ import VisionSection from '../components/sections/VisionSection';
 import ActualitesSection from '../components/sections/ActualitesSection';
 import EngagementSection from '../components/sections/EngagementSection';
 import Footer from '../components/Footer';
+import PWAInstallPrompt from '../components/PWAInstallPrompt';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 
 const HomePage = () => {
@@ -19,6 +20,7 @@ const HomePage = () => {
       <ActualitesSection />
       <EngagementSection />
       <Footer />
+      <PWAInstallPrompt />
     </>
   );
 };

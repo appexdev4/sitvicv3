@@ -156,7 +156,7 @@ const PartagePage = () => {
                     </svg>
                     Facebook
                   </button>
-                  {navigator.share && (
+                  {typeof navigator !== 'undefined' && 'share' in navigator && (
                     <button
                       onClick={() => handleShare(content, 'native')}
                       className="btn btn-secondary"

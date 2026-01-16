@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import SiteLayout from './layouts/SiteLayout';
 import PWALayout from './layouts/PWALayout';
 import HomePage from './pages/HomePage';
@@ -11,10 +12,37 @@ import PartagePage from './pages/pwa/PartagePage';
 import ProfilPage from './pages/pwa/ProfilPage';
 import BadgesPage from './pages/pwa/BadgesPage';
 
+// Composant pour rediriger vers /pwa/dashboard si on est en mode PWA standalone
+const PWARedirect = () => {
+  const location = useLocation();
+  
+  useEffect(() => {
+    // Vérifier si on est en mode PWA standalone
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                        (window.navigator as any).standalone;
+    
+    // Si on est en mode PWA et qu'on est sur la page d'accueil, rediriger vers /pwa/dashboard
+    if (isStandalone && (location.pathname === '/' || location.pathname === '')) {
+      window.location.replace('/pwa/dashboard');
+    }
+  }, [location]);
+  
+  return null;
+};
+
 function App() {
   return (
     <Router>
       <Routes>
+        {/* Redirection automatique pour PWA standalone */}
+        <Route path="/" element={
+          <>
+            <PWARedirect />
+            <SiteLayout>
+              <HomePage />
+            </SiteLayout>
+          </>
+        } />
         {/* Routes du site principal - Layout séparé */}
         <Route path="/" element={
           <SiteLayout>

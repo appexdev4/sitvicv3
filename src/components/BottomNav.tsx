@@ -12,7 +12,7 @@ const BottomNav = () => {
 
       sections.forEach((section) => {
         const sectionTop = (section as HTMLElement).offsetTop - 150;
-        const sectionHeight = section.offsetHeight;
+        const sectionHeight = (section as HTMLElement).offsetHeight;
 
         if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
           current = section.getAttribute('id') || '';

@@ -78,10 +78,6 @@ const PartagePage = () => {
 
   return (
     <div className="pwa-container">
-      <div className="pwa-header">
-        <h1 className="pwa-title">Partage & Mobilisation</h1>
-      </div>
-
       {/* Messages officiels */}
       <section className="share-contents">
         <h3 className="section-title">Messages officiels à partager</h3>

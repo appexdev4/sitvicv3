@@ -1,14 +1,17 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { usePWA } from '../../contexts/PWAContext';
 
 interface PWAAppBarProps {
   title?: string;
   showMenu?: boolean;
   showFavorite?: boolean;
   showSearch?: boolean;
+  showNotifications?: boolean;
   onMenuClick?: () => void;
   onFavoriteClick?: () => void;
   onSearchClick?: () => void;
+  onNotificationClick?: () => void;
   onMoreClick?: () => void;
 }
 
@@ -17,14 +20,23 @@ const PWAAppBar = ({
   showMenu = true,
   showFavorite = false,
   showSearch = false,
+  showNotifications = true,
   onMenuClick,
   onFavoriteClick,
   onSearchClick,
+  onNotificationClick,
   onMoreClick
 }: PWAAppBarProps) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { notifications } = usePWA();
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+
+  const unreadCount = notifications ? notifications.filter(n => !n.read).length : 0;
+  
+  // Masquer l'icône de notification si on est sur la page des notifications
+  const shouldShowNotifications = showNotifications && location.pathname !== '/pwa/notifications';
 
   const handleMenuClick = () => {
     if (onMenuClick) {
@@ -43,6 +55,14 @@ const PWAAppBar = ({
   const handleSearchClick = () => {
     if (onSearchClick) {
       onSearchClick();
+    }
+  };
+
+  const handleNotificationClick = () => {
+    if (onNotificationClick) {
+      onNotificationClick();
+    } else {
+      navigate('/pwa/notifications');
     }
   };
 
@@ -100,6 +120,22 @@ const PWAAppBar = ({
                   <circle cx="11" cy="11" r="8"></circle>
                   <path d="m21 21-4.35-4.35"></path>
                 </svg>
+              </button>
+            )}
+
+            {shouldShowNotifications && (
+              <button 
+                className="pwa-appbar-icon-btn pwa-appbar-notifications" 
+                onClick={handleNotificationClick}
+                aria-label="Notifications"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                {unreadCount > 0 && (
+                  <span className="pwa-notification-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>
+                )}
               </button>
             )}
 
@@ -163,6 +199,29 @@ const PWAAppBar = ({
                     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                   </svg>
                   <span>Site principal</span>
+                </a>
+              </li>
+              <li className="pwa-sidebar-divider"></li>
+              <li>
+                <a 
+                  href="#" 
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMenuOpen(false);
+                    // Déconnexion : supprimer les données de session
+                    localStorage.removeItem('pwa-logged-in');
+                    localStorage.removeItem('pwa-splash-shown');
+                    // Rediriger vers la page de connexion
+                    navigate('/pwa/login');
+                  }}
+                  className="pwa-sidebar-logout"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                  <span>Déconnexion</span>
                 </a>
               </li>
             </ul>

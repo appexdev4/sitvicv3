@@ -55,7 +55,7 @@ export function PWAProvider({ children }: { children: ReactNode }) {
     // Charger les données depuis le localStorage
     const savedStatus = loadFromLocalStorage<UserStatus>('userStatus');
     const savedProfile = loadFromLocalStorage<UserProfile>('userProfile');
-    const savedNotifications = loadFromLocalStorage<Notification[]>('notifications') || [];
+    const savedNotifications = loadFromLocalStorage<Notification[]>('notifications');
     
     if (savedStatus) {
       setUserStatusState(savedStatus);
@@ -75,7 +75,76 @@ export function PWAProvider({ children }: { children: ReactNode }) {
       setUserProfileState(savedProfile);
     }
     
-    setNotifications(savedNotifications);
+    // Si aucune notification sauvegardée, créer des notifications fictives
+    if (!savedNotifications || savedNotifications.length === 0) {
+      const mockNotifications: Notification[] = [
+        {
+          id: '1',
+          type: 'actualite',
+          title: 'Nouvelle actualité',
+          message: 'Découvrez les dernières actualités de la campagne. Le candidat a annoncé de nouvelles mesures pour le développement du pays.',
+          url: '/pwa/actualites',
+          read: false,
+          createdAt: new Date(Date.now() - 30 * 60000) // Il y a 30 minutes
+        },
+        {
+          id: '2',
+          type: 'deplacement',
+          title: 'Déplacement à Brazzaville',
+          message: 'Le candidat sera présent à Brazzaville demain pour une grande mobilisation. Rejoignez-nous à 14h au Stade de la Révolution.',
+          url: '/pwa/actions-locales',
+          read: false,
+          createdAt: new Date(Date.now() - 2 * 60 * 60000) // Il y a 2 heures
+        },
+        {
+          id: '3',
+          type: 'mobilisation',
+          title: 'Appel à mobilisation',
+          message: 'Nous avons besoin de vous ! Participez à notre action de sensibilisation ce week-end dans votre quartier.',
+          url: '/pwa/engagement',
+          read: true,
+          createdAt: new Date(Date.now() - 24 * 60 * 60000) // Il y a 1 jour
+        },
+        {
+          id: '4',
+          type: 'action-urgente',
+          title: 'Action urgente - Inscription',
+          message: 'Dernière chance ! Inscrivez-vous avant demain pour participer à l\'événement de mobilisation de Pointe-Noire.',
+          url: '/pwa/actions-locales',
+          read: false,
+          createdAt: new Date(Date.now() - 3 * 60 * 60000) // Il y a 3 heures
+        },
+        {
+          id: '5',
+          type: 'actualite',
+          title: 'Nouveau projet annoncé',
+          message: 'Un nouveau projet de développement local a été annoncé. Découvrez tous les détails dans la section Projets.',
+          url: '/projets',
+          read: true,
+          createdAt: new Date(Date.now() - 2 * 24 * 60 * 60000) // Il y a 2 jours
+        },
+        {
+          id: '6',
+          type: 'mobilisation',
+          title: 'Félicitations !',
+          message: 'Vous avez débloqué un nouveau badge ! Continuez votre engagement pour en débloquer d\'autres.',
+          url: '/pwa/badges',
+          read: false,
+          createdAt: new Date(Date.now() - 5 * 60 * 60000) // Il y a 5 heures
+        },
+        {
+          id: '7',
+          type: 'deplacement',
+          title: 'Prochain déplacement',
+          message: 'Le candidat sera à Dolisie la semaine prochaine. Restez informé pour connaître le programme détaillé.',
+          read: true,
+          createdAt: new Date(Date.now() - 3 * 24 * 60 * 60000) // Il y a 3 jours
+        }
+      ];
+      setNotifications(mockNotifications);
+    } else {
+      setNotifications(savedNotifications);
+    }
     
     // Vérifier si l'app est installée
     setIsInstalled(isAppInstalled());

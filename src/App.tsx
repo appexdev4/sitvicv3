@@ -10,6 +10,12 @@ import ActionsLocalesPage from './pages/pwa/ActionsLocalesPage';
 import PartagePage from './pages/pwa/PartagePage';
 import ProfilPage from './pages/pwa/ProfilPage';
 import BadgesPage from './pages/pwa/BadgesPage';
+import NotificationsPage from './pages/pwa/NotificationsPage';
+import ActualitesPWAPage from './pages/pwa/ActualitesPage';
+import ActualiteDetailPage from './pages/pwa/ActualiteDetailPage';
+import ActionDetailPage from './pages/pwa/ActionDetailPage';
+import SignupPage from './pages/pwa/SignupPage';
+import LoginPage from './pages/pwa/LoginPage';
 
 function App() {
   return (
@@ -53,6 +59,11 @@ function App() {
             <ActionsLocalesPage />
           </PWALayout>
         } />
+        <Route path="/pwa/actions-locales/:id" element={
+          <PWALayout pageTitle="Détails de l'action">
+            <ActionDetailPage />
+          </PWALayout>
+        } />
         <Route path="/pwa/partage" element={
           <PWALayout pageTitle="Partager">
             <PartagePage />
@@ -68,6 +79,23 @@ function App() {
             <BadgesPage />
           </PWALayout>
         } />
+        <Route path="/pwa/notifications" element={
+          <PWALayout pageTitle="Notifications">
+            <NotificationsPage />
+          </PWALayout>
+        } />
+        <Route path="/pwa/actualites" element={
+          <PWALayout pageTitle="Actualités">
+            <ActualitesPWAPage />
+          </PWALayout>
+        } />
+        <Route path="/pwa/actualites/:id" element={
+          <PWALayout pageTitle="Actualité">
+            <ActualiteDetailPage />
+          </PWALayout>
+        } />
+        <Route path="/pwa/signup" element={<SignupPage />} />
+        <Route path="/pwa/login" element={<LoginPage />} />
       </Routes>
     </Router>
   );

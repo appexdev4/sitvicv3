@@ -16,56 +16,144 @@ const DashboardPage = () => {
     ? localActions[0] 
     : null;
 
+  // Calculer les statistiques pour le graphique
+  const calculateStats = () => {
+    if (!userStatus) return null;
+
+    const points = userStatus.points || 0;
+    const actions = userStatus.actionsCompleted || 0;
+    const shares = userStatus.sharesCount || 0;
+    const badges = userStatus.badges?.length || 0;
+
+    const total = points + actions + shares + badges;
+    
+    if (total === 0) {
+      return {
+        points: { value: 0, percentage: 25 },
+        actions: { value: 0, percentage: 25 },
+        shares: { value: 0, percentage: 25 },
+        badges: { value: 0, percentage: 25 },
+        total: 0
+      };
+    }
+
+    return {
+      points: { value: points, percentage: (points / total) * 100 },
+      actions: { value: actions, percentage: (actions / total) * 100 },
+      shares: { value: shares, percentage: (shares / total) * 100 },
+      badges: { value: badges, percentage: (badges / total) * 100 },
+      total: total
+    };
+  };
+
+  const stats = calculateStats();
+
   return (
     <div className="pwa-container">
       {/* Résumé rapide */}
-      {userStatus && (
+      {userStatus && stats && (
         <section className="pwa-summary">
           <h3 className="section-title">Mes statistiques</h3>
-          <div className="summary-grid">
-            <div className="summary-card">
-              <div className="summary-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="12" y1="20" x2="12" y2="10"></line>
-                  <line x1="18" y1="20" x2="18" y2="4"></line>
-                  <line x1="6" y1="20" x2="6" y2="16"></line>
-                </svg>
-              </div>
-              <div className="summary-value">{userStatus.points}</div>
-              <div className="summary-label">Points</div>
+          <div className="stats-chart-container">
+            {/* Carte de résumé total */}
+            <div className="stats-summary-card">
+              <div className="stats-summary-value">{stats.total}</div>
+              <div className="stats-summary-label">Total des statistiques</div>
             </div>
-            <div className="summary-card">
-              <div className="summary-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+
+            {/* Graphique en barres horizontales */}
+            <div className="stats-bars-container">
+              {/* Barre Points */}
+              <div className="stats-bar-item">
+                <div className="stats-bar-header">
+                  <div className="stats-bar-label-wrapper">
+                    <div className="stats-bar-color" style={{ backgroundColor: '#007a35' }}></div>
+                    <span className="stats-bar-label">Points</span>
+                  </div>
+                  <div className="stats-bar-values">
+                    <span className="stats-bar-number">{stats.points.value}</span>
+                    <span className="stats-bar-percentage">{stats.points.percentage.toFixed(1)}%</span>
+                  </div>
+                </div>
+                <div className="stats-bar-track">
+                  <div 
+                    className="stats-bar-fill" 
+                    style={{ 
+                      width: `${stats.points.percentage}%`,
+                      backgroundColor: '#007a35'
+                    }}
+                  ></div>
+                </div>
               </div>
-              <div className="summary-value">{userStatus.actionsCompleted}</div>
-              <div className="summary-label">Actions</div>
-            </div>
-            <div className="summary-card">
-              <div className="summary-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="18" cy="5" r="3"></circle>
-                  <circle cx="6" cy="12" r="3"></circle>
-                  <circle cx="18" cy="19" r="3"></circle>
-                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                </svg>
+
+              {/* Barre Partages */}
+              <div className="stats-bar-item">
+                <div className="stats-bar-header">
+                  <div className="stats-bar-label-wrapper">
+                    <div className="stats-bar-color" style={{ backgroundColor: '#009543' }}></div>
+                    <span className="stats-bar-label">Partages</span>
+                  </div>
+                  <div className="stats-bar-values">
+                    <span className="stats-bar-number">{stats.shares.value}</span>
+                    <span className="stats-bar-percentage">{stats.shares.percentage.toFixed(1)}%</span>
+                  </div>
+                </div>
+                <div className="stats-bar-track">
+                  <div 
+                    className="stats-bar-fill" 
+                    style={{ 
+                      width: `${stats.shares.percentage}%`,
+                      backgroundColor: '#009543'
+                    }}
+                  ></div>
+                </div>
               </div>
-              <div className="summary-value">{userStatus.sharesCount}</div>
-              <div className="summary-label">Partages</div>
-            </div>
-            <div className="summary-card">
-              <div className="summary-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
+
+              {/* Barre Actions */}
+              <div className="stats-bar-item">
+                <div className="stats-bar-header">
+                  <div className="stats-bar-label-wrapper">
+                    <div className="stats-bar-color" style={{ backgroundColor: '#DC241F' }}></div>
+                    <span className="stats-bar-label">Actions</span>
+                  </div>
+                  <div className="stats-bar-values">
+                    <span className="stats-bar-number">{stats.actions.value}</span>
+                    <span className="stats-bar-percentage">{stats.actions.percentage.toFixed(1)}%</span>
+                  </div>
+                </div>
+                <div className="stats-bar-track">
+                  <div 
+                    className="stats-bar-fill" 
+                    style={{ 
+                      width: `${stats.actions.percentage}%`,
+                      backgroundColor: '#DC241F'
+                    }}
+                  ></div>
+                </div>
               </div>
-              <div className="summary-value">{userStatus.badges.length}</div>
-              <div className="summary-label">Badges</div>
+
+              {/* Barre Badges */}
+              <div className="stats-bar-item">
+                <div className="stats-bar-header">
+                  <div className="stats-bar-label-wrapper">
+                    <div className="stats-bar-color" style={{ backgroundColor: '#FBDE4A' }}></div>
+                    <span className="stats-bar-label">Badges</span>
+                  </div>
+                  <div className="stats-bar-values">
+                    <span className="stats-bar-number">{stats.badges.value}</span>
+                    <span className="stats-bar-percentage">{stats.badges.percentage.toFixed(1)}%</span>
+                  </div>
+                </div>
+                <div className="stats-bar-track">
+                  <div 
+                    className="stats-bar-fill" 
+                    style={{ 
+                      width: `${stats.badges.percentage}%`,
+                      backgroundColor: '#FBDE4A'
+                    }}
+                  ></div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -110,7 +198,7 @@ const DashboardPage = () => {
             <div className="action-title">Partager</div>
             <div className="action-desc">Mobiliser votre entourage</div>
           </Link>
-          <Link to="/actualites" className="action-card">
+          <Link to="/pwa/actualites" className="action-card">
             <div className="action-icon">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -128,35 +216,46 @@ const DashboardPage = () => {
         <section className="pwa-next-action">
           <h3 className="section-title">Prochaine action locale</h3>
           <div className="next-action-card">
-            <div className="next-action-type">{nextAction.type}</div>
-            <h4 className="next-action-title">{nextAction.title}</h4>
-            <p className="next-action-desc">{nextAction.description}</p>
-            <div className="next-action-location">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>{nextAction.location.city}
-              {nextAction.location.district && ` - ${nextAction.location.district}`}</span>
+            {nextAction.imageUrl && (
+              <div className="action-image-wrapper">
+                <img 
+                  src={nextAction.imageUrl} 
+                  alt={nextAction.title}
+                  className="action-image"
+                />
+              </div>
+            )}
+            <div className="next-action-content">
+              <div className="next-action-type">{nextAction.type}</div>
+              <h4 className="next-action-title">{nextAction.title}</h4>
+              <p className="next-action-desc">{nextAction.description}</p>
+              <div className="next-action-location">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>{nextAction.location.city}
+                {nextAction.location.district && ` - ${nextAction.location.district}`}</span>
+              </div>
+              <div className="next-action-date">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>{new Date(nextAction.date).toLocaleDateString('fr-FR', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit'
+                })}</span>
+              </div>
+              <Link to={`/pwa/actions-locales/${nextAction.id}`} className="btn btn-primary">
+                Voir les détails
+              </Link>
             </div>
-            <div className="next-action-date">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-              <span>{new Date(nextAction.date).toLocaleDateString('fr-FR', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-              })}</span>
-            </div>
-            <Link to={`/pwa/actions-locales/${nextAction.id}`} className="btn btn-primary">
-              Voir les détails
-            </Link>
           </div>
         </section>
       )}
@@ -164,7 +263,7 @@ const DashboardPage = () => {
       {/* Dernières actualités */}
       <section className="pwa-news">
         <h3 className="section-title">Dernières actualités</h3>
-        <Link to="/actualites" className="news-preview">
+        <Link to="/pwa/actualites" className="news-preview">
           <div className="news-item">
             <div className="news-icon">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

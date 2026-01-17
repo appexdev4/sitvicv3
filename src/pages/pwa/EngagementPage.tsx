@@ -104,10 +104,6 @@ const EngagementPage = () => {
 
   return (
     <div className="pwa-container">
-      <div className="pwa-header">
-        <h1 className="pwa-title">Engagement Citoyen</h1>
-      </div>
-
       {/* Statut actuel */}
       {userStatus && (
         <section className="current-status">

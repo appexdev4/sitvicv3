@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { usePWA } from '../../contexts/PWAContext';
 import { LocalAction } from '../../types/pwa';
 import { getGeolocation } from '../../utils/pwa';
@@ -28,7 +29,8 @@ const ActionsLocalesPage = () => {
         phone: '+242 06 123 4567',
         email: 'jean.mboumba@campagne.cg'
       },
-      participants: 45
+      participants: 45,
+      imageUrl: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&h=400&fit=crop'
     },
     {
       id: '2',
@@ -45,7 +47,8 @@ const ActionsLocalesPage = () => {
         name: 'Marie Nzouzi',
         phone: '+242 05 987 6543'
       },
-      participants: 30
+      participants: 30,
+      imageUrl: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=400&fit=crop'
     },
     {
       id: '3',
@@ -58,7 +61,8 @@ const ActionsLocalesPage = () => {
         coordinates: { lat: -4.1994, lng: 12.6739 }
       },
       date: new Date('2024-02-20T16:00:00'),
-      participants: 200
+      participants: 200,
+      imageUrl: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=400&fit=crop'
     }
   ];
 
@@ -116,10 +120,6 @@ const ActionsLocalesPage = () => {
 
   return (
     <div className="pwa-container">
-      <div className="pwa-header">
-        <h1 className="pwa-title">Actions Locales</h1>
-      </div>
-
       {/* Sélection de zone */}
       <section className="location-selector">
         <div className="location-card">
@@ -170,6 +170,15 @@ const ActionsLocalesPage = () => {
           <div className="actions-grid">
             {filteredActions.map((action) => (
               <div key={action.id} className="action-card">
+                {action.imageUrl && (
+                  <div className="action-image-wrapper">
+                    <img 
+                      src={action.imageUrl} 
+                      alt={action.title}
+                      className="action-image"
+                    />
+                  </div>
+                )}
                 <div className="action-header">
                   <div className="action-type-badge">{getActionTypeLabel(action.type)}</div>
                   {action.participants && (
@@ -239,12 +248,20 @@ const ActionsLocalesPage = () => {
                   </div>
                 )}
 
-                <button
-                  onClick={() => handleJoinAction(action.id)}
-                  className="btn btn-primary"
-                >
-                  Rejoindre cette action
-                </button>
+                <div className="action-card-actions">
+                  <Link 
+                    to={`/pwa/actions-locales/${action.id}`}
+                    className="btn btn-secondary"
+                  >
+                    Voir les détails
+                  </Link>
+                  <button
+                    onClick={() => handleJoinAction(action.id)}
+                    className="btn btn-primary"
+                  >
+                    Rejoindre cette action
+                  </button>
+                </div>
               </div>
             ))}
           </div>

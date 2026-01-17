@@ -185,7 +185,6 @@ const BadgesPage = () => {
           </svg>
           <span>Retour</span>
         </Link>
-        <h1 className="pwa-page-title">Mes Badges</h1>
       </div>
 
       {/* Résumé */}

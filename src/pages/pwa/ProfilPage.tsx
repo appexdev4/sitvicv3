@@ -36,7 +36,6 @@ const ProfilPage = () => {
           </svg>
           <span>Retour</span>
         </Link>
-        <h1 className="pwa-page-title">Mon Profil</h1>
       </div>
 
       {/* Carte de profil */}

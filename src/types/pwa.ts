@@ -40,6 +40,7 @@ export type LocalAction = {
     email?: string;
   };
   participants?: number;
+  imageUrl?: string;
 };
 
 export type ShareContent = {
